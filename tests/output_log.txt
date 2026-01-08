@@ -1,0 +1,64 @@
+
+=== Memory Simulator CLI ===
+Commands:
+  malloc <size>   : Allocate physical memory block
+  free <id>       : Free physical memory block
+  dump            : Visualize physical memory
+  vread <addr>    : Read Virtual Address (MMU + Cache Test)
+  stats           : Show system stats
+  exit            : Quit
+> Allocated block id 1 at address 0
+> Allocated block id 2 at address 100
+> Allocated block id 3 at address 300
+> 
+--- Memory Dump ---
+[0 - 99] USED (ID: 1, Size: 100)
+[100 - 299] USED (ID: 2, Size: 200)
+[300 - 349] USED (ID: 3, Size: 50)
+[350 - 1023] FREE (ID: 0, Size: 674)
+-------------------
+> Block 1 freed.
+> 
+--- Memory Dump ---
+[0 - 99] FREE (ID: 1, Size: 100)
+[100 - 299] USED (ID: 2, Size: 200)
+[300 - 349] USED (ID: 3, Size: 50)
+[350 - 1023] FREE (ID: 0, Size: 674)
+-------------------
+> [MMU] PAGE FAULT: VPN 64 not in memory.
+      -> Loaded VPN 64 into Frame 0
+      (Physical Address: 0x24)
+[L1] MISS at Address 24
+[L2] MISS at Address 24
+    -> Fetching from Main Memory...
+> [MMU] Page Hit: VPN 64 -> Frame 0
+      (Physical Address: 0x28)
+[L1] HIT at Address 28
+> 
+[Allocator Stats]
+--- Memory Statistics ---
+Total Memory: 1024
+Used Memory:  250
+Free Memory:  774
+Free Blocks:  2
+External Fragmentation: 12.9199%
+Total Allocation Requests: 3
+Failed Requests: 0
+Success Rate: 100%
+-------------------------
+
+[MMU Stats]
+--- Virtual Memory Stats ---
+Page Hits:   1
+Page Faults: 1
+
+[Cache Stats]
+--- L1 Stats ---
+Hits: 1
+Misses: 1
+Hit Ratio: 50%
+--- L2 Stats ---
+Hits: 0
+Misses: 1
+Hit Ratio: 0%
+> 

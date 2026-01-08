@@ -1,0 +1,10 @@
+malloc 100
+malloc 200
+malloc 50
+dump
+free 1
+dump
+vread 1024
+vread 1028
+stats
+exit
