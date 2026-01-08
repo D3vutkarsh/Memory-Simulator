@@ -69,6 +69,3 @@ The CLI supports the following commands:
 - `read <addr>`: Read physical address (bypassing MMU).
 - `vread <addr>`: Read virtual address (goes through MMU -> Cache).
 - `stats`: Show Fragmentation, Cache Hits, and Page Faults.
-
-## 6. Limitations
-- Internal fragmentation is not tracked because the allocator splits blocks to the exact requested size, effectively keeping internal fragmentation at zero.
